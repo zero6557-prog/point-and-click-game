@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lighthouse Keeper's Last Night</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <span id="title">The Lighthouse Keeper's Last Night</span>
+    <span id="objective">Goal: light the lighthouse before dark.</span>
+    <button id="restart" type="button" title="Start over (R)">Restart</button>
+  </header>
+
+  <main id="scene" aria-label="A stormy cliff at dusk, with Mara the lighthouse keeper">
+    <svg id="painting" viewBox="0 0 1280 340" role="img" aria-label="Painted scene: sea, cliff and lighthouse at dusk">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2b2350"/>
+          <stop offset="0.55" stop-color="#7a4a6e"/>
+          <stop offset="1" stop-color="#e07a4a"/>
+        </linearGradient>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3a5a7a"/>
+          <stop offset="1" stop-color="#1c2f4a"/>
+        </linearGradient>
+        <radialGradient id="lampglow" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#ffe9a8" stop-opacity="0.95"/>
+          <stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="1280" height="200" fill="url(#sky)"/>
+      <circle cx="1050" cy="70" r="34" fill="#f4d98a"/>
+      <circle cx="1050" cy="70" r="52" fill="#f4d98a" opacity="0.25"/>
+      <g fill="#5a3a5e" opacity="0.85">
+        <ellipse cx="220" cy="60" rx="120" ry="22"/>
+        <ellipse cx="620" cy="42" rx="150" ry="18"/>
+        <ellipse cx="980" cy="90" rx="110" ry="16"/>
+      </g>
+      <rect y="190" width="1280" height="150" fill="url(#sea)"/>
+      <g fill="#d8e6f2" opacity="0.7">
+        <path d="M0 210 Q 80 200 160 210 T 320 210 T 480 210 T 640 210 T 800 210 T 960 210 T 1120 210 T 1280 210 L 1280 222 L 0 222 Z"/>
+        <path d="M0 250 Q 100 240 200 250 T 400 250 T 600 250 T 800 250 T 1000 250 T 1200 250 L 1280 250 L 1280 260 L 0 260 Z" opacity="0.6"/>
+      </g>
+      <g fill="#2e2a33">
+        <path d="M0 340 L 0 260 L 180 240 L 320 300 L 420 340 Z"/>
+        <path d="M880 340 L 940 250 L 1080 250 L 1180 340 Z"/>
+      </g>
+      <!-- lighthouse -->
+      <g id="lighthouse">
+        <polygon id="beam" points="1010,58 1280,10 1280,110" fill="#ffe9a8" opacity="0"/>
+        <polygon points="1010,58 760,20 760,100" fill="#ffe9a8" opacity="0" id="beam-left"/>
+        <rect x="992" y="60" width="36" height="200" fill="#e8dcc8"/>
+        <rect x="992" y="60" width="36" height="200" fill="none" stroke="#8a4a3a" stroke-width="3"/>
+        <rect x="992" y="110" width="36" height="18" fill="#a03a2e"/>
+        <rect x="992" y="170" width="36" height="18" fill="#a03a2e"/>
+        <rect x="992" y="230" width="36" height="18" fill="#a03a2e"/>
+        <rect x="984" y="40" width="52" height="22" fill="#3a3a4a"/>
+        <circle id="lamp-room" cx="1010" cy="51" r="11" fill="#5a5a6a"/>
+        <circle id="lamp-halo" cx="1010" cy="51" r="34" fill="url(#lampglow)" opacity="0"/>
+        <polygon points="978,40 1042,40 1032,22 988,22" fill="#a03a2e"/>
+        <rect id="lighthouse-door" x="1000" y="228" width="20" height="32" fill="#4a2e22" stroke="#f2c94c" stroke-width="2"/>
+      </g>
+      <!-- desk with the three hotspots -->
+      <g id="desk">
+        <rect x="90" y="238" width="280" height="14" fill="#6a4a2e"/>
+        <rect x="110" y="252" width="12" height="60" fill="#4a2e22"/>
+        <rect x="330" y="252" width="12" height="60" fill="#4a2e22"/>
+        <g id="hotspot-logbook" class="hotspot" data-action="read-logbook" tabindex="0" role="button" aria-label="Logbook, press 3">
+          <rect x="150" y="212" width="72" height="26" rx="3" fill="#3a6a8a"/>
+          <rect x="150" y="212" width="72" height="26" rx="3" fill="none" stroke="#d8e6f2" stroke-width="1"/>
+          <line x1="186" y1="212" x2="186" y2="238" stroke="#d8e6f2" stroke-width="1"/>
+          <line x1="160" y1="220" x2="178" y2="220" stroke="#d8e6f2" stroke-width="1"/>
+          <line x1="160" y1="228" x2="178" y2="228" stroke="#d8e6f2" stroke-width="1"/>
+          <line x1="196" y1="220" x2="214" y2="220" stroke="#d8e6f2" stroke-width="1"/>
+          <line x1="196" y1="228" x2="214" y2="228" stroke="#d8e6f2" stroke-width="1"/>
+        </g>
+        <g id="hotspot-lamp" class="hotspot" data-action="collect-lamp" tabindex="0" role="button" aria-label="Oil lamp, press 2">
+          <rect x="248" y="196" width="34" height="42" rx="6" fill="#f2c94c" stroke="#8a6a1a" stroke-width="2"/>
+          <rect x="258" y="206" width="14" height="22" fill="#ffe9a8"/>
+          <rect x="262" y="188" width="6" height="8" fill="#8a6a1a"/>
+        </g>
+        <g id="hotspot-key" class="hotspot" data-action="collect-key" tabindex="0" role="button" aria-label="Brass key, press 1">
+          <circle cx="330" cy="226" r="9" fill="none" stroke="#f2c94c" stroke-width="5"/>
+          <rect x="338" y="222" width="26" height="7" fill="#f2c94c"/>
+          <rect x="352" y="229" width="5" height="9" fill="#f2c94c"/>
+          <rect x="360" y="229" width="5" height="9" fill="#f2c94c"/>
+        </g>
+      </g>
+      <!-- Mara, the lighthouse keeper -->
+      <g id="mara">
+        <ellipse cx="620" cy="322" rx="52" ry="10" fill="#000" opacity="0.3"/>
+        <path d="M596 322 L 604 250 L 636 250 L 644 322 Z" fill="#3a5a7a"/>
+        <path d="M604 250 L 596 290 L 612 292 L 616 256 Z" fill="#2e4a66"/>
+        <path d="M636 250 L 644 290 L 628 292 L 624 256 Z" fill="#2e4a66"/>
+        <circle cx="620" cy="232" r="20" fill="#e8b98a"/>
+        <path d="M600 232 Q 600 206 620 206 Q 640 206 640 232 Q 640 220 620 218 Q 600 220 600 232 Z" fill="#4a2e22"/>
+        <path d="M596 246 Q 620 258 644 246 L 644 256 Q 620 268 596 256 Z" fill="#a03a2e"/>
+        <rect x="612" y="322" width="8" height="12" fill="#2e2a33"/>
+        <rect x="624" y="322" width="8" height="12" fill="#2e2a33"/>
+        <circle cx="612" cy="236" r="2.5" fill="#2e2a33"/>
+        <circle cx="628" cy="236" r="2.5" fill="#2e2a33"/>
+        <path d="M614 246 Q 620 250 626 246" stroke="#2e2a33" stroke-width="2" fill="none"/>
+      </g>
+      <!-- hotspot rings and labels -->
+      <g id="hotspot-rings">
+        <g class="ring" data-target="hotspot-key"><circle cx="340" cy="226" r="30" fill="none" stroke="#ffe9a8" stroke-width="3" stroke-dasharray="6 6"/><text x="340" y="192" class="ring-label">1 · Brass Key</text></g>
+        <g class="ring" data-target="hotspot-lamp"><circle cx="265" cy="217" r="30" fill="none" stroke="#ffe9a8" stroke-width="3" stroke-dasharray="6 6"/><text x="265" y="172" class="ring-label">2 · Oil Lamp</text></g>
+        <g class="ring" data-target="hotspot-logbook"><circle cx="186" cy="225" r="34" fill="none" stroke="#ffe9a8" stroke-width="3" stroke-dasharray="6 6"/><text x="186" y="152" class="ring-label">3 · Logbook</text></g>
+      </g>
+      <g id="win-banner" opacity="0">
+        <rect x="340" y="110" width="600" height="90" rx="10" fill="#1c2f4a" stroke="#f2c94c" stroke-width="3"/>
+        <text x="640" y="150" class="win-title">THE LIGHT IS LIT</text>
+        <text x="640" y="180" class="win-sub">Every ship tonight will find the shore.</text>
+      </g>
+    </svg>
+    <div id="hint">Click a glowing hotspot — or press 1, 2 or 3. Click the lighthouse door once you hold the key and the lamp.</div>
+  </main>
+
+  <section id="dialogue" aria-live="polite">
+    <span id="speaker">Mara</span>
+    <p id="dialogue-text">The storm is coming — light the lamp before dark, or no ship finds the shore.</p>
+  </section>
+
+  <section id="inventory" aria-label="Inventory">
+    <span id="inventory-label">Inventory</span>
+    <div class="slot" id="slot-key"><span class="slot-icon">🔑</span><span class="slot-name">Brass Key</span><span class="slot-state">—</span></div>
+    <div class="slot" id="slot-lamp"><span class="slot-icon">🏮</span><span class="slot-name">Oil Lamp</span><span class="slot-state">—</span></div>
+    <span id="inventory-note">Two objects. Find them both, then light the lamp.</span>
+  </section>
+
+  <p id="status" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
