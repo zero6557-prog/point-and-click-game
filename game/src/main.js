@@ -1,36 +1,15 @@
-// Boot and the one loop: the game is event-driven, so there is no frame
-// loop — a click or a key changes the state and the renderer repaints it.
-//
-// ?shot=start|play|win stages that scene instead of starting fresh,
-// paints it twice and sets window.__shotReady for a screenshot.
-import { createState } from './state.js';
-import { createRenderer } from './render.js';
-import { createInput } from './input.js';
-import { stageShot } from './shots.js';
+// Wires the game together. A ?shot=start|play|win query stages a
+// screenshot state; otherwise the game starts at the opening line.
 
-const params = new URLSearchParams(window.location.search);
-const shot = params.get('shot');
+import { render } from "./render.js";
+import { initInput } from "./input.js";
+import { stage } from "./shots.js";
 
-const state = createState();
-const renderer = createRenderer(document);
-const input = createInput(document, state, (next) => renderer.render(next));
+initInput();
 
-function runShot(name) {
-  stageShot(name, state);
-  let painted = 0;
-  function paint() {
-    renderer.render(state);
-    painted += 1;
-    if (painted < 2) requestAnimationFrame(paint);
-    else window.__shotReady = true;
-  }
-  requestAnimationFrame(paint);
+const shot = new URLSearchParams(window.location.search).get("shot");
+if (shot) {
+  stage(shot);
+} else {
+  render();
 }
-
-function runGame() {
-  input.bind();
-  renderer.render(state);
-}
-
-if (shot) runShot(shot);
-else runGame();

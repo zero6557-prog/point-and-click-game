@@ -1,34 +1,104 @@
-/* The Lighthouse Keeper's Last Night: layout and painted look. */
-html, body { margin: 0; padding: 0; background: #141021; }
-#app { width: 1280px; height: 480px; margin: 0 auto; overflow: hidden; background: #141021; color: #eef1f5; font-family: Georgia, "Times New Roman", serif; }
-#topbar { height: 32px; display: flex; align-items: center; gap: 16px; padding: 0 14px; background: #1c2f4a; border-bottom: 2px solid #f2c94c; box-sizing: border-box; }
-#title { font-size: 17px; font-weight: bold; letter-spacing: 0.5px; }
-#objective { font-size: 13px; color: #c8d4e6; font-style: italic; }
-#restart { margin-left: auto; background: #a03a2e; color: #fff; border: none; border-radius: 4px; padding: 4px 10px; cursor: pointer; font-size: 13px; }
-#restart:hover { background: #c04a3a; }
-#scene { position: relative; height: 308px; }
-#painting { width: 1280px; height: 308px; display: block; }
-#hint { position: absolute; left: 10px; bottom: 6px; background: rgba(20,16,33,0.75); color: #ffe9a8; font-size: 12px; padding: 3px 8px; border-radius: 4px; font-family: system-ui, sans-serif; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  width: 1280px;
+  height: 480px;
+  overflow: hidden;
+  background: #14101d;
+  color: #f2e9d8;
+  font-family: Georgia, "Times New Roman", serif;
+}
+#stage { position: relative; width: 1280px; height: 480px; }
+#scene { display: block; }
+
 .hotspot { cursor: pointer; }
-.hotspot:hover { filter: brightness(1.25); }
-.hotspot:focus { outline: 3px solid #ffe9a8; }
-.hotspot.taken { opacity: 0.25; }
-.ring { pointer-events: none; animation: pulse 2s infinite; }
-.ring-label { fill: #ffe9a8; font-size: 15px; font-weight: bold; text-anchor: middle; font-family: system-ui, sans-serif; paint-order: stroke; stroke: #141021; stroke-width: 3px; }
-.ring.done { display: none; }
-@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
-.win-title { fill: #ffe9a8; font-size: 30px; font-weight: bold; text-anchor: middle; font-family: Georgia, serif; letter-spacing: 2px; }
-.win-sub { fill: #eef1f5; font-size: 16px; text-anchor: middle; font-style: italic; }
-#dialogue { height: 72px; box-sizing: border-box; padding: 10px 16px; background: #252b38; border-top: 2px solid #f2c94c; display: flex; gap: 14px; align-items: flex-start; }
-#speaker { background: #a03a2e; color: #fff; font-weight: bold; padding: 4px 10px; border-radius: 4px; font-size: 14px; white-space: nowrap; }
-#dialogue-text { margin: 2px 0 0 0; font-size: 17px; line-height: 1.35; }
-#inventory { height: 68px; box-sizing: border-box; padding: 8px 16px; background: #1b1f2a; display: flex; gap: 12px; align-items: center; }
-#inventory-label { font-size: 14px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; color: #f2c94c; }
-.slot { display: flex; align-items: center; gap: 8px; background: #252b38; border: 2px dashed #5a6478; border-radius: 6px; padding: 6px 12px; min-width: 170px; }
-.slot.filled { border: 2px solid #f2c94c; background: #3a3220; }
-.slot-icon { font-size: 22px; }
-.slot-name { font-size: 15px; font-weight: bold; }
-.slot-state { font-size: 13px; color: #8b93a3; }
-.slot.filled .slot-state { color: #ffe9a8; }
-#inventory-note { font-size: 13px; color: #8b93a3; font-style: italic; margin-left: auto; }
-#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.hotspot .ring {
+  fill: rgba(255, 215, 106, 0.25);
+  stroke: #ffd76a;
+  stroke-width: 3;
+  animation: pulse 1.6s ease-in-out infinite;
+}
+.hotspot.done .ring { stroke: #7dd87d; animation: none; opacity: 0.45; }
+.hotspot .num {
+  fill: #1d1430;
+  font-size: 20px;
+  font-weight: bold;
+  text-anchor: middle;
+  font-family: Georgia, serif;
+}
+.hotspot .tag, #door-hint .tag {
+  fill: #ffe9a3;
+  font-size: 15px;
+  text-anchor: middle;
+  stroke: #1d1430;
+  stroke-width: 3;
+  paint-order: stroke;
+  font-family: Georgia, serif;
+}
+
+#door { cursor: pointer; }
+#beam { opacity: 0; transition: opacity 0.6s; }
+#beam.on { opacity: 0.5; }
+#lamp-glow { fill: #6b5a34; }
+#lamp-glow.on { fill: #ffd76a; }
+
+#win-banner {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ffd76a;
+  color: #1d1430;
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  padding: 10px 26px;
+  border-radius: 6px;
+  display: none;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+}
+#win-banner.show { display: block; }
+
+#dialogue {
+  height: 64px;
+  padding: 12px 20px;
+  font-size: 19px;
+  line-height: 1.35;
+  background: #241a33;
+  border-top: 2px solid #4a3560;
+}
+#mara-name { color: #ffd76a; font-weight: bold; }
+
+#inventory {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 20px;
+  background: #1a1226;
+  border-top: 2px solid #4a3560;
+  font-size: 16px;
+}
+.inv-label {
+  color: #b9a8d0;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+.inv-item {
+  border: 1px solid #4a3560;
+  border-radius: 20px;
+  padding: 6px 14px;
+  color: #8d7ba6;
+}
+.inv-item.held {
+  border-color: #ffd76a;
+  color: #ffe9a3;
+  background: #3a2a10;
+}
+.keys-hint { margin-left: auto; color: #8d7ba6; font-size: 14px; }
+
+@keyframes pulse {
+  0%, 100% { stroke-width: 3; }
+  50% { stroke-width: 6; }
+}

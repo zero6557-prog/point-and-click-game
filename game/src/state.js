@@ -1,68 +1,72 @@
-// Game state: what Mara holds, what she remembers, and whether the light is lit.
-// Pure logic, no DOM here, so the same state can be staged for screenshots.
-import { DIALOGUE } from './config.js';
+// Game state and the actions that change it.
+// Pure state transitions: rendering happens in render.js.
 
-export function createState() {
-  return {
-    key: false,
-    lamp: false,
-    logRead: false,
-    lit: false,
-    won: false,
-    dialogue: DIALOGUE.start,
-  };
+import { DIALOGUE } from "./config.js";
+
+export const state = {
+  hasKey: false,
+  hasLamp: false,
+  logbookRead: false,
+  lit: false,
+  won: false,
+  dialogue: DIALOGUE.opening,
+};
+
+export function resetState() {
+  state.hasKey = false;
+  state.hasLamp = false;
+  state.logbookRead = false;
+  state.lit = false;
+  state.won = false;
+  state.dialogue = DIALOGUE.opening;
 }
 
-/** Mara takes the brass key from the desk. */
-export function collectKey(state) {
-  if (state.key) {
-    state.dialogue = DIALOGUE.keyAgain;
-    return state;
-  }
-  state.key = true;
-  state.dialogue = state.lamp ? DIALOGUE.both : DIALOGUE.key;
-  return state;
+function missing() {
+  const need = [];
+  if (!state.hasKey) need.push("the brass key");
+  if (!state.hasLamp) need.push("the oil lamp");
+  if (!state.logbookRead) need.push("the logbook");
+  return need;
 }
 
-/** Mara takes the oil lamp from the desk. */
-export function collectLamp(state) {
-  if (state.lamp) {
-    state.dialogue = DIALOGUE.lampAgain;
-    return state;
+export function collectKey() {
+  if (state.hasKey) {
+    state.dialogue = "I already have the brass key.";
+    return;
   }
-  state.lamp = true;
-  state.dialogue = state.key ? DIALOGUE.both : DIALOGUE.lamp;
-  return state;
+  state.hasKey = true;
+  state.dialogue = DIALOGUE.key;
 }
 
-/** Mara reads the logbook. She remembers what it said afterwards. */
-export function readLogbook(state) {
-  if (state.logRead) {
-    state.dialogue = DIALOGUE.logbookAgain;
-    return state;
+export function collectLamp() {
+  if (state.hasLamp) {
+    state.dialogue = "The oil lamp is already in my hand.";
+    return;
   }
-  state.logRead = true;
+  state.hasLamp = true;
+  state.dialogue = DIALOGUE.lamp;
+}
+
+export function readLogbook() {
+  if (state.logbookRead) {
+    state.dialogue = "I have read the logbook. Dusk is coming — light the lamp.";
+    return;
+  }
+  state.logbookRead = true;
   state.dialogue = DIALOGUE.logbook;
-  return state;
 }
 
-/**
- * Mara tries the lighthouse door. It opens only with the key and the lamp;
- * with both, the lamp is lit at the top and the game is won.
- */
-export function tryLighthouse(state) {
-  if (state.won) return state;
-  if (!state.key || !state.lamp) {
-    state.dialogue = DIALOGUE.locked;
-    return state;
+export function tryLight() {
+  if (state.won) {
+    state.dialogue = DIALOGUE.win;
+    return;
+  }
+  const need = missing();
+  if (need.length > 0) {
+    state.dialogue = `${DIALOGUE.locked} Still missing: ${need.join(", ")}.`;
+    return;
   }
   state.lit = true;
   state.won = true;
   state.dialogue = DIALOGUE.win;
-  return state;
-}
-
-/** Start over from the beginning. */
-export function restartState() {
-  return createState();
 }

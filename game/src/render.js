@@ -1,44 +1,35 @@
-// Painting the state onto the page: dialogue, inventory, hotspots,
-// the lighthouse beam and the win banner. One function, render(state).
-export function createRenderer(document) {
-  const dialogueText = document.getElementById('dialogue-text');
-  const slotKey = document.getElementById('slot-key');
-  const slotLamp = document.getElementById('slot-lamp');
-  const beam = document.getElementById('beam');
-  const beamLeft = document.getElementById('beam-left');
-  const lampRoom = document.getElementById('lamp-room');
-  const lampHalo = document.getElementById('lamp-halo');
-  const winBanner = document.getElementById('win-banner');
-  const status = document.getElementById('status');
+// Renders the scene, dialogue and inventory from the state.
 
-  function setSlot(slot, filled) {
-    slot.classList.toggle('filled', filled);
-    slot.querySelector('.slot-state').textContent = filled ? 'Held' : '—';
-  }
+import { state } from "./state.js";
+import { WIN_TITLE } from "./config.js";
 
-  function setHotspot(id, taken) {
-    const el = document.getElementById('hotspot-' + id);
-    if (el) el.classList.toggle('taken', taken);
-    const ring = document.querySelector('.ring[data-target="hotspot-' + id + '"]');
-    if (ring) ring.classList.toggle('done', taken);
-  }
+function el(id) {
+  return document.getElementById(id);
+}
 
-  function render(state) {
-    dialogueText.textContent = state.dialogue;
-    setSlot(slotKey, state.key);
-    setSlot(slotLamp, state.lamp);
-    setHotspot('key', state.key);
-    setHotspot('lamp', state.lamp);
-    setHotspot('logbook', state.logRead);
-    const lit = state.lit ? '1' : '0';
-    beam.setAttribute('opacity', state.lit ? '0.55' : '0');
-    beamLeft.setAttribute('opacity', state.lit ? '0.35' : '0');
-    lampRoom.setAttribute('fill', state.lit ? '#ffe9a8' : '#5a5a6a');
-    lampHalo.setAttribute('opacity', state.lit ? '1' : '0');
-    winBanner.setAttribute('opacity', state.won ? '1' : '0');
-    status.textContent = state.dialogue;
-    return lit;
-  }
+export function render() {
+  el("dialogue-line").textContent = state.dialogue;
 
-  return { render };
+  const key = el("inv-key");
+  key.classList.toggle("held", state.hasKey);
+  key.textContent = state.hasKey ? "Brass Key ✓" : "· Brass Key ·";
+
+  const lamp = el("inv-lamp");
+  lamp.classList.toggle("held", state.hasLamp);
+  lamp.textContent = state.hasLamp ? "Oil Lamp ✓" : "· Oil Lamp ·";
+
+  const log = el("inv-log");
+  log.classList.toggle("held", state.logbookRead);
+  log.textContent = state.logbookRead ? "Logbook read ✓" : "· Logbook ·";
+
+  el("hotspot-key").classList.toggle("done", state.hasKey);
+  el("hotspot-lamp").classList.toggle("done", state.hasLamp);
+  el("hotspot-logbook").classList.toggle("done", state.logbookRead);
+
+  el("beam").classList.toggle("on", state.lit);
+  el("lamp-glow").classList.toggle("on", state.lit);
+
+  const banner = el("win-banner");
+  banner.classList.toggle("show", state.won);
+  el("win-title").textContent = WIN_TITLE;
 }
