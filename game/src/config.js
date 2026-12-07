@@ -2,6 +2,10 @@
 // The Lighthouse Keeper's Last Night: Mara, a lighthouse keeper, on a
 // stormy cliff at dusk. Three hotspots, two inventory objects, one lamp to light.
 
+// The win line, kept as a named constant so the render code and the
+// dossier can share the exact same text without duplicating the string.
+export const WIN_DIALOGUE = 'The light is lit! Through the storm, every ship tonight will find the shore. Mara did it — one last night, one bright light.';
+
 export const DIALOGUE = {
   start: 'The storm is coming — light the lamp before dark, or no ship finds the shore.',
   key: 'A brass key, cold as the sea. It fits the lighthouse door. Mara remembers: the door has not opened in weeks.',
@@ -12,9 +16,15 @@ export const DIALOGUE = {
   keyAgain: 'Mara already holds the brass key. It is cold, and it fits the lighthouse door.',
   lampAgain: 'Mara already holds the oil lamp. It is full, and it is waiting for the top of the tower.',
   locked: 'The lighthouse door is locked. Mara needs the brass key — and the oil lamp, before she climbs.',
-  win: 'The light is lit! Through the storm, every ship tonight will find the shore. Mara did it — one last night, one bright light.',
+  win: WIN_DIALOGUE,
 };
 
+// Hotspots the player can click or reach by keyboard:
+//   key     (1) — Brass Key, on the desk; opens the lighthouse door.
+//   lamp    (2) — Oil Lamp, on the shelf; needed to light the tower.
+//   logbook (3) — Logbook, on the table; read it before climbing.
+// The win requires key + lamp collected and the logbook read, then
+// clicking the lighthouse door. Restart with R.
 export const HOTSPOTS = [
   { id: 'key', key: '1', label: 'Brass Key' },
   { id: 'lamp', key: '2', label: 'Oil Lamp' },
