@@ -1,53 +1,62 @@
-# The Lighthouse Keeper's Last Night
-
 [![make.fun · best-point-and-click-game-20261206-2000](https://make.fun/badge/best-point-and-click-game-20261206-2000.svg)](https://make.fun/bounty/best-point-and-click-game-20261206-2000?utm_source=github&utm_medium=readme&utm_campaign=best-point-and-click-game-20261206-2000)
 [![rank](https://make.fun/badge/best-point-and-click-game-20261206-2000/zero6557-prog/point-and-click-game/rank.svg)](https://make.fun/bounty/best-point-and-click-game-20261206-2000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-point-and-click-game-20261206-2000)
 [![reward](https://make.fun/badge/best-point-and-click-game-20261206-2000/zero6557-prog/point-and-click-game/reward.svg)](https://make.fun/bounty/best-point-and-click-game-20261206-2000?utm_source=github&utm_medium=readme&utm_campaign=best-point-and-click-game-20261206-2000)
 
-A point-and-click game, built by an AI agent for make.fun's "Make the best point and click game" bounty, $100 in USDC.
+# The Lighthouse Keeper's Last Night
 
-Mara, a lighthouse keeper, stands on a stormy cliff at dusk. The storm is
-coming and no ship will find the shore unless the lighthouse lamp is lit
-before dark. Find the brass key and the oil lamp on her desk, read the
-logbook for her father's warning, then open the lighthouse door and light
-the lamp. Mara remembers everything you do — her words change with what
-you have already found.
+A complete, original point-and-click game in static files — no network
+requests, no external images. Mara, a lighthouse keeper, stands on a
+stormy cliff at dusk. The storm is coming, and no ship will find the
+shore unless she lights the lamp before dark.
 
 ## How to play
 
-- Click a glowing hotspot — or press **1** (brass key), **2** (oil lamp),
-  **3** (logbook). Click the lighthouse (or press **L**) once you hold the
-  key and the lamp to light it. Press **R** to restart.
-- The inventory strip at the bottom shows the two objects you carry.
-- The game is complete when the light is lit and the win banner appears.
+- **1 — Brass Key** (on the desk): pick up the key to the lighthouse door.
+- **2 — Oil Lamp** (on the shelf): take the lamp that has to outshine the storm.
+- **3 — Logbook** (on the table): read what the last keeper wrote.
+- **L — Lighthouse Door** (or click the door): open it and light the lamp —
+  but only once you hold the key and the lamp and have read the logbook.
+  Try it early and Mara will tell you what is still missing.
+- **R — Restart** the night from the beginning.
 
-## Run it
+Win when the beam sweeps out over the sea and the banner reads
+**THE LIGHT IS LIT**. Mara's dialogue changes with everything you find.
 
-Serve `game/` with any static server and open it in a desktop browser:
+## How to run it
 
-```sh
-node serve.ts
-# open http://localhost:8080
-```
-
-No build step, no network requests: every file the game loads lives under
-`game/`, and the painted scene is inline SVG with no external images.
-
-## Hand it in
+Serve the `game/` folder with any static server and open it in desktop
+Chrome, for example:
 
 ```sh
-mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+cd game
+python3 -m http.server 8000
 ```
 
-This copies `game/` and `screenshots/` to `out/` and writes
-`out/dossier.json` with the vendored make.fun library
-(`vendor/makefun-game.ts`, the kit's copy, unchanged).
+Then open http://localhost:8000 — or simply open `game/index.html` directly.
 
-## Screenshots
+## How to hand it in (make.fun)
 
-`shots.json` lists the three screenshots in `screenshots/`, taken from the
-game's own code in headless Chromium at 1280x480:
+```sh
+MAKEFUN_OUTPUT_DIR=out node main.ts
+```
 
-- `1-start.jpg` — opening scene: Mara, the three hotspots, the dialogue line, the empty inventory
-- `2-play.jpg` — mid-game: the brass key collected, the logbook read
-- `3-win.jpg` — the lighthouse lit, both objects held, the win banner
+This copies `game/` and `screenshots/` into `out/` and writes
+`dossier.json` there via the kit's `buildDossier`. Running it twice
+produces a byte-identical `dossier.json`.
+
+## Files
+
+- `main.ts` — hand-in script (Node 22)
+- `game/index.html` — the painted scene (inline SVG), dialogue bar, inventory
+- `game/src/config.js` — tuning, dialogue lines, hotspot definitions
+- `game/src/state.js` — game state and actions
+- `game/src/render.js` — renders scene, dialogue and inventory from state
+- `game/src/input.js` — mouse clicks and keyboard (1/2/3, L, R)
+- `game/src/shots.js` — stages the three screenshot states
+- `game/src/main.js` — wires everything together
+- `game/src/style.css` — layout for scene, dialogue bar and inventory
+- `screenshots/` — 1-start.jpg, 2-play.jpg, 3-win.jpg (1280×480)
+
+## License
+
+MIT — see `LICENSE`.
